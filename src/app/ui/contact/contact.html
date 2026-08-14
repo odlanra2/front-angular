@@ -1,0 +1,59 @@
+<div class="container my-4 empresa-page">
+  <div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-3">
+    <div>
+      <h2><i class="bi bi-person-lines-fill me-2"></i> Contactos</h2>
+      <p class="text-muted mb-0">Administra los contactos y sus detalles</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button type="button" class="btn btn-primary" (click)="openModal()">
+        <i class="bi bi-plus-lg me-1"></i> Nuevo Contacto
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-body">
+      <app-table
+        [columns]="contactColumns"
+        [data]="contacts"
+        [loading]="loading()"
+        [error]="error()"
+      >
+      </app-table>
+    </div>
+  </div>
+</div>
+
+
+   @if (showModal) {
+   <app-wizard-modal
+    [title]="'Crear Contacto'"
+    [steps]="Steps"
+    (closed)="closeModals()"
+    (finished)="save()">
+  </app-wizard-modal>
+}
+  <ng-template #Step1>
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <label class="form-label">Nombre </label>
+      <input type="text" class="form-control" [(ngModel)]="contact.nombre" />
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Apellido</label>
+      <input type="text" class="form-control" [(ngModel)]="contact.apellido" />
+    </div>
+     <div class="col-md-6">
+      <label class="form-label">Correo elecronicos*</label>
+      <input type="text" class="form-control" [(ngModel)]="contact.email" />
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Telfono*</label>
+      <input type="text" class="form-control" [(ngModel)]="contact.telefonos" />
+    </div>
+  </div>
+</ng-template>
+
+

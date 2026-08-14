@@ -1,0 +1,27 @@
+<div class="modal fade show d-block modal-backdrop-custom" >
+  <div class="modal-custom">
+    <div class="modal-content shadow-lg border-0">
+
+      <!-- Header -->
+      <div class="modal-header-custom">
+        <h5 class="modal-title">{{ title }}</h5>
+        <button type="button" class="btn-close " (click)="close()"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <h6 class="mb-3">{{ steps[currentStep()].label }}</h6>
+        <ng-container *ngTemplateOutlet="steps[currentStep()].content"></ng-container>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button *ngIf="currentStep() > 0" class="btn btn-light" (click)="prevStep()">Atrás</button>
+        <button class="btn btn-primary" (click)="nextStep()">
+          {{ currentStep() < steps.length - 1 ? 'Siguiente' : 'Finalizar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

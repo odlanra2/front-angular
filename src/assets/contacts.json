@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "nombre": "Katy",
+    "apellido": "Alvares",
+    "email": "katy@gmail.com",
+    "telefonos": ["3001234567", "6067890123"]
+  },
+  {
+    "id": 2,
+    "nombre": "Miguel",
+    "apellido": "Lameda",
+    "email": "miguel@gmail.com",
+    "telefonos": ["3119876543"]
+  }
+]
