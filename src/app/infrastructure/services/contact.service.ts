@@ -28,8 +28,15 @@ export class ContactService {
 
   async add(contact: Contact): Promise<void> {
     const contacts = await this.getAll();
-    contact.id = Date.now();
+
+    // Si ya hay contactos, busca el mayor ID y súmale 1
+    const nextId = contacts.length > 0
+      ? Math.max(...contacts.map(c => c.id ?? 0)) + 1
+      : 1;
+
+    contact.id = nextId;
     contacts.push(contact);
+
     localStorage.setItem(this.storageKey, JSON.stringify(contacts));
   }
 

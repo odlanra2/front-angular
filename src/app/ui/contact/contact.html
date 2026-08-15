@@ -4,11 +4,17 @@
       <h2><i class="bi bi-person-lines-fill me-2"></i> Contactos</h2>
       <p class="text-muted mb-0">Administra los contactos y sus detalles</p>
     </div>
+     <div class="d-flex gap-2 flex-wrap">
+      <button type="button" class="btn bg-success" (click)="resetAll()">
+        <i class="bi bi--lg me-1"></i> Reinciar Contactos
+      </button>
+    </div>
     <div class="d-flex gap-2 flex-wrap">
       <button type="button" class="btn btn-primary" (click)="openModal()">
         <i class="bi bi-plus-lg me-1"></i> Nuevo Contacto
       </button>
     </div>
+
   </div>
 
   <!-- Tabla -->
@@ -19,6 +25,8 @@
         [data]="contacts"
         [loading]="loading()"
         [error]="error()"
+        (edit)="openEditModal($event)"
+        (delete)="deleteContact($event)"
       >
       </app-table>
     </div>
@@ -31,29 +39,60 @@
     [title]="'Crear Contacto'"
     [steps]="Steps"
     (closed)="closeModals()"
-    (finished)="save()">
+    (finished)="save()"
+
+    >
   </app-wizard-modal>
 }
-  <ng-template #Step1>
+<ng-template #Step1>
+  <form [formGroup]="contactForm">
   <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" formControlName="nombre" />
+      <div class="text-danger small" *ngIf="contactForm.get('nombre')?.invalid && contactForm.get('nombre')?.touched">
+        El nombre es obligatorio
+      </div>
+    </div>
 
     <div class="col-md-6">
-      <label class="form-label">Nombre </label>
-      <input type="text" class="form-control" [(ngModel)]="contact.nombre" />
-    </div>
-    <div class="col-md-6">
       <label class="form-label">Apellido</label>
-      <input type="text" class="form-control" [(ngModel)]="contact.apellido" />
+      <input type="text" class="form-control" formControlName="apellido" />
+      <div class="text-danger small" *ngIf="contactForm.get('apellido')?.invalid && contactForm.get('apellido')?.touched">
+        El apellido es obligatorio
+      </div>
     </div>
-     <div class="col-md-6">
-      <label class="form-label">Correo elecronicos*</label>
-      <input type="text" class="form-control" [(ngModel)]="contact.email" />
-    </div>
+
     <div class="col-md-6">
-      <label class="form-label">Telfono*</label>
-      <input type="text" class="form-control" [(ngModel)]="contact.telefonos" />
+      <label class="form-label">Correo electrónico *</label>
+      <input type="email" class="form-control" formControlName="email" />
+      <div class="text-danger small" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+        Ingresa un correo válido
+      </div>
+    </div>
+
+    <div class="col-md-12" formArrayName="telefonos">
+      <label class="form-label">Teléfonos *</label>
+      <div *ngFor="let tel of telefonos.controls; let i = index" class="input-group mb-2">
+        <input type="text" class="form-control" [formControlName]="i" placeholder="Teléfono {{i+1}}" />
+        <button type="button" class="btn btn-outline-danger" (click)="removePhone(i)">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+      <div class="text-danger small" *ngIf="telefonos.invalid && telefonos.touched">
+        Debes ingresar al menos un teléfono
+      </div>
+      <button type="button" class="btn btn-outline-success btn-sm mt-2" (click)="addPhone()">
+        <i class="bi bi-plus-lg"></i> Agregar Teléfono
+      </button>
     </div>
   </div>
+</form>
+
 </ng-template>
+
+<footer class="text-center mt-4 mb-2 text-muted">
+   Hecho con 💪 por Arnaldo
+</footer>
 
 

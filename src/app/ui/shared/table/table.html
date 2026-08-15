@@ -9,7 +9,7 @@
           </th>
         }
       </tr>
-      <tr>
+     <!--<tr>
         @for (col of columns; track col.key) {
           <th>
             <input type="text" class="form-control form-control-sm"
@@ -17,7 +17,7 @@
                    placeholder="Buscar {{ col.label }}">
           </th>
         }
-      </tr>
+      </tr>-->
     </thead>
     <tbody>
       @if (loading) {
@@ -28,8 +28,25 @@
         @for (row of data; track row.id) {
           <tr>
             @for (col of columns; track col.key) {
-              <td>{{ row[col.key] }}</td>
+          <td>
+            @if (col.key === 'telefonos') {
+              <ul class="list-unstyled mb-0">
+                @for (tel of row.telefonos; track tel) {
+                  <li><i class="bi bi-telephone me-1"></i>{{ tel }}</li>
+                }
+              </ul>
+            } @else if (col.key === 'acciones') {
+              <button class="btn btn-sm btn-outline-primary me-2" (click)="onEdit(row)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="onDelete(row.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            } @else {
+              {{ row[col.key] }}
             }
+          </td>
+        }
           </tr>
         }
       }

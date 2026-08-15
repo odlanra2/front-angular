@@ -1,16 +1,37 @@
 [
   {
     "id": 1,
-    "nombre": "Katy",
-    "apellido": "Alvares",
-    "email": "katy@gmail.com",
-    "telefonos": ["3001234567", "6067890123"]
+    "nombre": "Laura",
+    "apellido": "Martínez",
+    "email": "laura.martinez@example.com",
+    "telefonos": ["3204567890", "6041234567"]
   },
   {
     "id": 2,
-    "nombre": "Miguel",
-    "apellido": "Lameda",
-    "email": "miguel@gmail.com",
-    "telefonos": ["3119876543"]
+    "nombre": "Carlos",
+    "apellido": "Ramírez",
+    "email": "carlos.ramirez@example.com",
+    "telefonos": ["3159876543"]
+  },
+  {
+    "id": 3,
+    "nombre": "Sofía",
+    "apellido": "Gómez",
+    "email": "sofia.gomez@example.com",
+    "telefonos": ["3012345678", "3023456789"]
+  },
+  {
+    "id": 4,
+    "nombre": "Andrés",
+    "apellido": "Pérez",
+    "email": "andres.perez@example.com",
+    "telefonos": ["3101112233"]
+  },
+  {
+    "id": 5,
+    "nombre": "Valentina",
+    "apellido": "Torres",
+    "email": "valentina.torres@example.com",
+    "telefonos": ["3009876543", "3112223344"]
   }
 ]

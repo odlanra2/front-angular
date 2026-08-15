@@ -15,6 +15,16 @@ export class Table {
   @Output() filterChange = new EventEmitter<any>();
   @Output() sortChange = new EventEmitter<string>();
   @Output() pageChange = new EventEmitter<number>();
+  @Output() edit = new EventEmitter<any>();
+  @Output() delete = new EventEmitter<number>();
+
+onEdit(row: any) {
+  this.edit.emit(row);
+}
+
+onDelete(id: number) {
+  this.delete.emit(id);
+}
 
   currentPage = 1;
 
